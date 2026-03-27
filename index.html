@@ -1,0 +1,2542 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>E-commerce Unit Economics Calculator | Oleh Shashkevych</title>
+    <meta name="title" content="E-commerce Unit Economics Calculator | Oleh Shashkevych" />
+    <meta name="description"
+        content="Calculate real e-commerce margins, account for returns, and find hidden profit leaks. A free tool for global and Ukrainian markets." />
+    <meta name="keywords"
+        content="unit economics, e-commerce calculator, profit margin, cogs, return rate, shopify calculator, woocommerce margin" />
+    <meta name="author" content="Oleh Shashkevych" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://unit.shashkevych.com/" />
+    <meta property="og:title" content="E-commerce Unit Economics Calculator" />
+    <meta property="og:description"
+        content="Calculate real margins, account for returns, and find hidden profit leaks." />
+    <meta property="og:image" content="https://unit.shashkevych.com/og-image.jpg" />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://unit.shashkevych.com/" />
+    <meta property="twitter:title" content="E-commerce Unit Economics Calculator" />
+    <meta property="twitter:description"
+        content="Calculate real margins, account for returns, and find hidden profit leaks." />
+    <meta property="twitter:image" content="https://unit.shashkevych.com/og-image.jpg" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <style>
+        /*! tailwindcss v4.2.2 | MIT License | https://tailwindcss.com */
+        @layer properties;
+        @layer theme, base, components, utilities;
+
+        @layer theme {
+
+            :root,
+            :host {
+                --font-sans:
+                    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+                    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+                --font-mono:
+                    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+                    "Courier New", monospace;
+                --color-blue-50: oklch(97% 0.014 254.604);
+                --color-blue-100: oklch(93.2% 0.032 255.585);
+                --color-blue-500: oklch(62.3% 0.214 259.815);
+                --color-blue-600: oklch(54.6% 0.245 262.881);
+                --color-blue-800: oklch(42.4% 0.199 265.638);
+                --color-rose-50: oklch(96.9% 0.015 12.422);
+                --color-rose-100: oklch(94.1% 0.03 12.58);
+                --color-rose-500: oklch(64.5% 0.246 16.439);
+                --color-rose-700: oklch(51.4% 0.222 16.935);
+                --color-slate-50: oklch(98.4% 0.003 247.858);
+                --color-slate-100: oklch(96.8% 0.007 247.896);
+                --color-slate-200: oklch(92.9% 0.013 255.508);
+                --color-slate-300: oklch(86.9% 0.022 252.894);
+                --color-slate-400: oklch(70.4% 0.04 256.788);
+                --color-slate-500: oklch(55.4% 0.046 257.417);
+                --color-slate-600: oklch(44.6% 0.043 257.281);
+                --color-slate-700: oklch(37.2% 0.044 257.287);
+                --color-slate-800: oklch(27.9% 0.041 260.031);
+                --color-slate-900: oklch(20.8% 0.042 265.755);
+                --color-white: #fff;
+                --spacing: 0.25rem;
+                --container-4xl: 56rem;
+                --container-6xl: 72rem;
+                --text-xs: 0.75rem;
+                --text-xs--line-height: calc(1 / 0.75);
+                --text-sm: 0.875rem;
+                --text-sm--line-height: calc(1.25 / 0.875);
+                --text-lg: 1.125rem;
+                --text-lg--line-height: calc(1.75 / 1.125);
+                --text-xl: 1.25rem;
+                --text-xl--line-height: calc(1.75 / 1.25);
+                --text-2xl: 1.5rem;
+                --text-2xl--line-height: calc(2 / 1.5);
+                --text-3xl: 1.875rem;
+                --text-3xl--line-height: calc(2.25 / 1.875);
+                --text-4xl: 2.25rem;
+                --text-4xl--line-height: calc(2.5 / 2.25);
+                --font-weight-normal: 400;
+                --font-weight-medium: 500;
+                --font-weight-semibold: 600;
+                --font-weight-bold: 700;
+                --font-weight-extrabold: 800;
+                --tracking-wider: 0.05em;
+                --leading-relaxed: 1.625;
+                --radius-md: 0.375rem;
+                --radius-lg: 0.5rem;
+                --radius-xl: 0.75rem;
+                --radius-2xl: 1rem;
+                --default-transition-duration: 150ms;
+                --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+                --default-font-family: var(--font-sans);
+                --default-mono-font-family: var(--font-mono);
+            }
+        }
+
+        @layer base {
+
+            *,
+            ::after,
+            ::before,
+            ::backdrop,
+            ::file-selector-button {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                border: 0 solid;
+            }
+
+            html,
+            :host {
+                line-height: 1.5;
+                -webkit-text-size-adjust: 100%;
+                tab-size: 4;
+                font-family: var(--default-font-family,
+                        ui-sans-serif,
+                        system-ui,
+                        sans-serif,
+                        "Apple Color Emoji",
+                        "Segoe UI Emoji",
+                        "Segoe UI Symbol",
+                        "Noto Color Emoji"
+                    );
+                font-feature-settings: var(--default-font-feature-settings, normal);
+                font-variation-settings: var(--default-font-variation-settings, normal);
+                -webkit-tap-highlight-color: transparent;
+            }
+
+            hr {
+                height: 0;
+                color: inherit;
+                border-top-width: 1px;
+            }
+
+            abbr:where([title]) {
+                -webkit-text-decoration: underline dotted;
+                text-decoration: underline dotted;
+            }
+
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            h6 {
+                font-size: inherit;
+                font-weight: inherit;
+            }
+
+            a {
+                color: inherit;
+                -webkit-text-decoration: inherit;
+                text-decoration: inherit;
+            }
+
+            b,
+            strong {
+                font-weight: bolder;
+            }
+
+            code,
+            kbd,
+            samp,
+            pre {
+                font-family: var(--default-mono-font-family,
+                        ui-monospace,
+                        SFMono-Regular,
+                        Menlo,
+                        Monaco,
+                        Consolas,
+                        "Liberation Mono",
+                        "Courier New",
+                        monospace);
+                font-feature-settings: var(--default-mono-font-feature-settings, normal);
+                font-variation-settings: var(--default-mono-font-variation-settings,
+                        normal);
+                font-size: 1em;
+            }
+
+            small {
+                font-size: 80%;
+            }
+
+            sub,
+            sup {
+                font-size: 75%;
+                line-height: 0;
+                position: relative;
+                vertical-align: baseline;
+            }
+
+            sub {
+                bottom: -0.25em;
+            }
+
+            sup {
+                top: -0.5em;
+            }
+
+            table {
+                text-indent: 0;
+                border-color: inherit;
+                border-collapse: collapse;
+            }
+
+            :-moz-focusring {
+                outline: auto;
+            }
+
+            progress {
+                vertical-align: baseline;
+            }
+
+            summary {
+                display: list-item;
+            }
+
+            ol,
+            ul,
+            menu {
+                list-style: none;
+            }
+
+            img,
+            svg,
+            video,
+            canvas,
+            audio,
+            iframe,
+            embed,
+            object {
+                display: block;
+                vertical-align: middle;
+            }
+
+            img,
+            video {
+                max-width: 100%;
+                height: auto;
+            }
+
+            button,
+            input,
+            select,
+            optgroup,
+            textarea,
+            ::file-selector-button {
+                font: inherit;
+                font-feature-settings: inherit;
+                font-variation-settings: inherit;
+                letter-spacing: inherit;
+                color: inherit;
+                border-radius: 0;
+                background-color: transparent;
+                opacity: 1;
+            }
+
+            :where(select:is([multiple], [size])) optgroup {
+                font-weight: bolder;
+            }
+
+            :where(select:is([multiple], [size])) optgroup option {
+                padding-inline-start: 20px;
+            }
+
+            ::file-selector-button {
+                margin-inline-end: 4px;
+            }
+
+            ::placeholder {
+                opacity: 1;
+            }
+
+            @supports (not (-webkit-appearance: -apple-pay-button)) or (contain-intrinsic-size: 1px) {
+                ::placeholder {
+                    color: currentcolor;
+
+                    @supports (color: color-mix(in lab, red, red)) {
+                        color: color-mix(in oklab, currentcolor 50%, transparent);
+                    }
+                }
+            }
+
+            textarea {
+                resize: vertical;
+            }
+
+            ::-webkit-search-decoration {
+                -webkit-appearance: none;
+            }
+
+            ::-webkit-date-and-time-value {
+                min-height: 1lh;
+                text-align: inherit;
+            }
+
+            ::-webkit-datetime-edit {
+                display: inline-flex;
+            }
+
+            ::-webkit-datetime-edit-fields-wrapper {
+                padding: 0;
+            }
+
+            ::-webkit-datetime-edit,
+            ::-webkit-datetime-edit-year-field,
+            ::-webkit-datetime-edit-month-field,
+            ::-webkit-datetime-edit-day-field,
+            ::-webkit-datetime-edit-hour-field,
+            ::-webkit-datetime-edit-minute-field,
+            ::-webkit-datetime-edit-second-field,
+            ::-webkit-datetime-edit-millisecond-field,
+            ::-webkit-datetime-edit-meridiem-field {
+                padding-block: 0;
+            }
+
+            ::-webkit-calendar-picker-indicator {
+                line-height: 1;
+            }
+
+            :-moz-ui-invalid {
+                box-shadow: none;
+            }
+
+            button,
+            input:where([type="button"], [type="reset"], [type="submit"]),
+            ::file-selector-button {
+                appearance: button;
+            }
+
+            ::-webkit-inner-spin-button,
+            ::-webkit-outer-spin-button {
+                height: auto;
+            }
+
+            [hidden]:where(:not([hidden="until-found"])) {
+                display: none !important;
+            }
+        }
+
+        @layer utilities {
+            .pointer-events-none {
+                pointer-events: none;
+            }
+
+            .invisible {
+                visibility: hidden;
+            }
+
+            .absolute {
+                position: absolute;
+            }
+
+            .relative {
+                position: relative;
+            }
+
+            .sticky {
+                position: sticky;
+            }
+
+            .top-10 {
+                top: calc(var(--spacing) * 10);
+            }
+
+            .bottom-full {
+                bottom: 100%;
+            }
+
+            .left-1\/2 {
+                left: calc(1 / 2 * 100%);
+            }
+
+            .z-10 {
+                z-index: 10;
+            }
+
+            .z-20 {
+                z-index: 20;
+            }
+
+            .z-30 {
+                z-index: 30;
+            }
+
+            .z-50 {
+                z-index: 50;
+            }
+
+            .mx-auto {
+                margin-inline: auto;
+            }
+
+            .mt-1 {
+                margin-top: calc(var(--spacing) * 1);
+            }
+
+            .mt-2 {
+                margin-top: calc(var(--spacing) * 2);
+            }
+
+            .mt-4 {
+                margin-top: calc(var(--spacing) * 4);
+            }
+
+            .mt-6 {
+                margin-top: calc(var(--spacing) * 6);
+            }
+
+            .mb-1 {
+                margin-bottom: calc(var(--spacing) * 1);
+            }
+
+            .mb-2 {
+                margin-bottom: calc(var(--spacing) * 2);
+            }
+
+            .mb-3 {
+                margin-bottom: calc(var(--spacing) * 3);
+            }
+
+            .mb-4 {
+                margin-bottom: calc(var(--spacing) * 4);
+            }
+
+            .mb-6 {
+                margin-bottom: calc(var(--spacing) * 6);
+            }
+
+            .block {
+                display: block;
+            }
+
+            .flex {
+                display: flex;
+            }
+
+            .grid {
+                display: grid;
+            }
+
+            .hidden {
+                display: none;
+            }
+
+            .h-4 {
+                height: calc(var(--spacing) * 4);
+            }
+
+            .h-5 {
+                height: calc(var(--spacing) * 5);
+            }
+
+            .h-48 {
+                height: calc(var(--spacing) * 48);
+            }
+
+            .max-h-60 {
+                max-height: calc(var(--spacing) * 60);
+            }
+
+            .w-1\/2 {
+                width: calc(1 / 2 * 100%);
+            }
+
+            .w-4 {
+                width: calc(var(--spacing) * 4);
+            }
+
+            .w-5 {
+                width: calc(var(--spacing) * 5);
+            }
+
+            .w-56 {
+                width: calc(var(--spacing) * 56);
+            }
+
+            .w-fit {
+                width: fit-content;
+            }
+
+            .w-full {
+                width: 100%;
+            }
+
+            .max-w-4xl {
+                max-width: var(--container-4xl);
+            }
+
+            .max-w-6xl {
+                max-width: var(--container-6xl);
+            }
+
+            .-translate-x-1\/2 {
+                --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
+                translate: var(--tw-translate-x) var(--tw-translate-y);
+            }
+
+            .transform {
+                transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
+            }
+
+            .cursor-help {
+                cursor: help;
+            }
+
+            .grid-cols-1 {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+
+            .flex-col {
+                flex-direction: column;
+            }
+
+            .flex-wrap {
+                flex-wrap: wrap;
+            }
+
+            .items-center {
+                align-items: center;
+            }
+
+            .items-end {
+                align-items: flex-end;
+            }
+
+            .items-start {
+                align-items: flex-start;
+            }
+
+            .justify-between {
+                justify-content: space-between;
+            }
+
+            .justify-center {
+                justify-content: center;
+            }
+
+            .justify-end {
+                justify-content: flex-end;
+            }
+
+            .gap-1 {
+                gap: calc(var(--spacing) * 1);
+            }
+
+            .gap-2 {
+                gap: calc(var(--spacing) * 2);
+            }
+
+            .gap-4 {
+                gap: calc(var(--spacing) * 4);
+            }
+
+            .gap-6 {
+                gap: calc(var(--spacing) * 6);
+            }
+
+            .gap-8 {
+                gap: calc(var(--spacing) * 8);
+            }
+
+            .space-y-3 {
+                :where(& > :not(:last-child)) {
+                    --tw-space-y-reverse: 0;
+                    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+                    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+                }
+            }
+
+            .space-y-6 {
+                :where(& > :not(:last-child)) {
+                    --tw-space-y-reverse: 0;
+                    margin-block-start: calc(calc(var(--spacing) * 6) * var(--tw-space-y-reverse));
+                    margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--tw-space-y-reverse)));
+                }
+            }
+
+            .space-y-8 {
+                :where(& > :not(:last-child)) {
+                    --tw-space-y-reverse: 0;
+                    margin-block-start: calc(calc(var(--spacing) * 8) * var(--tw-space-y-reverse));
+                    margin-block-end: calc(calc(var(--spacing) * 8) * calc(1 - var(--tw-space-y-reverse)));
+                }
+            }
+
+            .space-x-2 {
+                :where(& > :not(:last-child)) {
+                    --tw-space-x-reverse: 0;
+                    margin-inline-start: calc(calc(var(--spacing) * 2) * var(--tw-space-x-reverse));
+                    margin-inline-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-x-reverse)));
+                }
+            }
+
+            .truncate {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .overflow-hidden {
+                overflow: hidden;
+            }
+
+            .overflow-y-auto {
+                overflow-y: auto;
+            }
+
+            .rounded {
+                border-radius: 0.25rem;
+            }
+
+            .rounded-2xl {
+                border-radius: var(--radius-2xl);
+            }
+
+            .rounded-lg {
+                border-radius: var(--radius-lg);
+            }
+
+            .rounded-md {
+                border-radius: var(--radius-md);
+            }
+
+            .rounded-xl {
+                border-radius: var(--radius-xl);
+            }
+
+            .border {
+                border-style: var(--tw-border-style);
+                border-width: 1px;
+            }
+
+            .border-2 {
+                border-style: var(--tw-border-style);
+                border-width: 2px;
+            }
+
+            .border-t {
+                border-top-style: var(--tw-border-style);
+                border-top-width: 1px;
+            }
+
+            .border-b {
+                border-bottom-style: var(--tw-border-style);
+                border-bottom-width: 1px;
+            }
+
+            .border-blue-100 {
+                border-color: var(--color-blue-100);
+            }
+
+            .border-rose-100 {
+                border-color: var(--color-rose-100);
+            }
+
+            .border-slate-100 {
+                border-color: var(--color-slate-100);
+            }
+
+            .border-slate-200 {
+                border-color: var(--color-slate-200);
+            }
+
+            .border-slate-800 {
+                border-color: var(--color-slate-800);
+            }
+
+            .bg-blue-50 {
+                background-color: var(--color-blue-50);
+            }
+
+            .bg-blue-600 {
+                background-color: var(--color-blue-600);
+            }
+
+            .bg-rose-50 {
+                background-color: var(--color-rose-50);
+            }
+
+            .bg-slate-50 {
+                background-color: var(--color-slate-50);
+            }
+
+            .bg-slate-100 {
+                background-color: var(--color-slate-100);
+            }
+
+            .bg-slate-200 {
+                background-color: var(--color-slate-200);
+            }
+
+            .bg-slate-800 {
+                background-color: var(--color-slate-800);
+            }
+
+            .bg-slate-900 {
+                background-color: var(--color-slate-900);
+            }
+
+            .bg-white {
+                background-color: var(--color-white);
+            }
+
+            .bg-gradient-to-br {
+                --tw-gradient-position: to bottom right in oklab;
+                background-image: linear-gradient(var(--tw-gradient-stops));
+            }
+
+            .from-slate-900 {
+                --tw-gradient-from: var(--color-slate-900);
+                --tw-gradient-stops: var(--tw-gradient-via-stops,
+                        var(--tw-gradient-position),
+                        var(--tw-gradient-from) var(--tw-gradient-from-position),
+                        var(--tw-gradient-to) var(--tw-gradient-to-position));
+            }
+
+            .to-slate-800 {
+                --tw-gradient-to: var(--color-slate-800);
+                --tw-gradient-stops: var(--tw-gradient-via-stops,
+                        var(--tw-gradient-position),
+                        var(--tw-gradient-from) var(--tw-gradient-from-position),
+                        var(--tw-gradient-to) var(--tw-gradient-to-position));
+            }
+
+            .p-1 {
+                padding: calc(var(--spacing) * 1);
+            }
+
+            .p-2 {
+                padding: calc(var(--spacing) * 2);
+            }
+
+            .p-3 {
+                padding: calc(var(--spacing) * 3);
+            }
+
+            .p-6 {
+                padding: calc(var(--spacing) * 6);
+            }
+
+            .p-8 {
+                padding: calc(var(--spacing) * 8);
+            }
+
+            .px-2 {
+                padding-inline: calc(var(--spacing) * 2);
+            }
+
+            .px-4 {
+                padding-inline: calc(var(--spacing) * 4);
+            }
+
+            .px-6 {
+                padding-inline: calc(var(--spacing) * 6);
+            }
+
+            .py-1 {
+                padding-block: calc(var(--spacing) * 1);
+            }
+
+            .py-2 {
+                padding-block: calc(var(--spacing) * 2);
+            }
+
+            .py-4 {
+                padding-block: calc(var(--spacing) * 4);
+            }
+
+            .py-10 {
+                padding-block: calc(var(--spacing) * 10);
+            }
+
+            .pt-4 {
+                padding-top: calc(var(--spacing) * 4);
+            }
+
+            .pb-2 {
+                padding-bottom: calc(var(--spacing) * 2);
+            }
+
+            .pb-6 {
+                padding-bottom: calc(var(--spacing) * 6);
+            }
+
+            .pb-10 {
+                padding-bottom: calc(var(--spacing) * 10);
+            }
+
+            .text-center {
+                text-align: center;
+            }
+
+            .text-justify {
+                text-align: justify;
+            }
+
+            .text-left {
+                text-align: left;
+            }
+
+            .text-right {
+                text-align: right;
+            }
+
+            .font-sans {
+                font-family: var(--font-sans);
+            }
+
+            .text-2xl {
+                font-size: var(--text-2xl);
+                line-height: var(--tw-leading, var(--text-2xl--line-height));
+            }
+
+            .text-3xl {
+                font-size: var(--text-3xl);
+                line-height: var(--tw-leading, var(--text-3xl--line-height));
+            }
+
+            .text-4xl {
+                font-size: var(--text-4xl);
+                line-height: var(--tw-leading, var(--text-4xl--line-height));
+            }
+
+            .text-lg {
+                font-size: var(--text-lg);
+                line-height: var(--tw-leading, var(--text-lg--line-height));
+            }
+
+            .text-sm {
+                font-size: var(--text-sm);
+                line-height: var(--tw-leading, var(--text-sm--line-height));
+            }
+
+            .text-xl {
+                font-size: var(--text-xl);
+                line-height: var(--tw-leading, var(--text-xl--line-height));
+            }
+
+            .text-xs {
+                font-size: var(--text-xs);
+                line-height: var(--tw-leading, var(--text-xs--line-height));
+            }
+
+            .text-\[10px\] {
+                font-size: 10px;
+            }
+
+            .leading-relaxed {
+                --tw-leading: var(--leading-relaxed);
+                line-height: var(--leading-relaxed);
+            }
+
+            .font-bold {
+                --tw-font-weight: var(--font-weight-bold);
+                font-weight: var(--font-weight-bold);
+            }
+
+            .font-extrabold {
+                --tw-font-weight: var(--font-weight-extrabold);
+                font-weight: var(--font-weight-extrabold);
+            }
+
+            .font-medium {
+                --tw-font-weight: var(--font-weight-medium);
+                font-weight: var(--font-weight-medium);
+            }
+
+            .font-normal {
+                --tw-font-weight: var(--font-weight-normal);
+                font-weight: var(--font-weight-normal);
+            }
+
+            .font-semibold {
+                --tw-font-weight: var(--font-weight-semibold);
+                font-weight: var(--font-weight-semibold);
+            }
+
+            .tracking-wider {
+                --tw-tracking: var(--tracking-wider);
+                letter-spacing: var(--tracking-wider);
+            }
+
+            .whitespace-nowrap {
+                white-space: nowrap;
+            }
+
+            .text-blue-600 {
+                color: var(--color-blue-600);
+            }
+
+            .text-rose-500 {
+                color: var(--color-rose-500);
+            }
+
+            .text-rose-700 {
+                color: var(--color-rose-700);
+            }
+
+            .text-slate-300 {
+                color: var(--color-slate-300);
+            }
+
+            .text-slate-400 {
+                color: var(--color-slate-400);
+            }
+
+            .text-slate-500 {
+                color: var(--color-slate-500);
+            }
+
+            .text-slate-600 {
+                color: var(--color-slate-600);
+            }
+
+            .text-slate-700 {
+                color: var(--color-slate-700);
+            }
+
+            .text-slate-800 {
+                color: var(--color-slate-800);
+            }
+
+            .text-slate-900 {
+                color: var(--color-slate-900);
+            }
+
+            .text-white {
+                color: var(--color-white);
+            }
+
+            .uppercase {
+                text-transform: uppercase;
+            }
+
+            .antialiased {
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+
+            .opacity-0 {
+                opacity: 0%;
+            }
+
+            .shadow-lg {
+                --tw-shadow:
+                    0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
+                    0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+                box-shadow:
+                    var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+                    var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+            }
+
+            .shadow-sm {
+                --tw-shadow:
+                    0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
+                    0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+                box-shadow:
+                    var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+                    var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+            }
+
+            .shadow-xl {
+                --tw-shadow:
+                    0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
+                    0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+                box-shadow:
+                    var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+                    var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+            }
+
+            .shadow-blue-500\/30 {
+                --tw-shadow-color: color-mix(in srgb,
+                        oklch(62.3% 0.214 259.815) 30%,
+                        transparent);
+
+                @supports (color: color-mix(in lab, red, red)) {
+                    --tw-shadow-color: color-mix(in oklab,
+                            color-mix(in oklab, var(--color-blue-500) 30%, transparent) var(--tw-shadow-alpha),
+                            transparent);
+                }
+            }
+
+            .shadow-slate-200\/50 {
+                --tw-shadow-color: color-mix(in srgb,
+                        oklch(92.9% 0.013 255.508) 50%,
+                        transparent);
+
+                @supports (color: color-mix(in lab, red, red)) {
+                    --tw-shadow-color: color-mix(in oklab,
+                            color-mix(in oklab, var(--color-slate-200) 50%, transparent) var(--tw-shadow-alpha),
+                            transparent);
+                }
+            }
+
+            .transition-all {
+                transition-property: all;
+                transition-timing-function: var(--tw-ease,
+                        var(--default-transition-timing-function));
+                transition-duration: var(--tw-duration, var(--default-transition-duration));
+            }
+
+            .transition-colors {
+                transition-property:
+                    color, background-color, border-color, outline-color,
+                    text-decoration-color, fill, stroke, --tw-gradient-from,
+                    --tw-gradient-via, --tw-gradient-to;
+                transition-timing-function: var(--tw-ease,
+                        var(--default-transition-timing-function));
+                transition-duration: var(--tw-duration, var(--default-transition-duration));
+            }
+
+            .transition-transform {
+                transition-property: transform, translate, scale, rotate;
+                transition-timing-function: var(--tw-ease,
+                        var(--default-transition-timing-function));
+                transition-duration: var(--tw-duration, var(--default-transition-duration));
+            }
+
+            .duration-200 {
+                --tw-duration: 200ms;
+                transition-duration: 200ms;
+            }
+
+            .outline-none {
+                --tw-outline-style: none;
+                outline-style: none;
+            }
+
+            .group-hover\:visible {
+                &:is(:where(.group):hover *) {
+                    @media (hover: hover) {
+                        visibility: visible;
+                    }
+                }
+            }
+
+            .group-hover\:opacity-100 {
+                &:is(:where(.group):hover *) {
+                    @media (hover: hover) {
+                        opacity: 100%;
+                    }
+                }
+            }
+
+            .hover\:-translate-y-1 {
+                &:hover {
+                    @media (hover: hover) {
+                        --tw-translate-y: calc(var(--spacing) * -1);
+                        translate: var(--tw-translate-x) var(--tw-translate-y);
+                    }
+                }
+            }
+
+            .hover\:bg-blue-500 {
+                &:hover {
+                    @media (hover: hover) {
+                        background-color: var(--color-blue-500);
+                    }
+                }
+            }
+
+            .hover\:bg-slate-50 {
+                &:hover {
+                    @media (hover: hover) {
+                        background-color: var(--color-slate-50);
+                    }
+                }
+            }
+
+            .hover\:bg-slate-100 {
+                &:hover {
+                    @media (hover: hover) {
+                        background-color: var(--color-slate-100);
+                    }
+                }
+            }
+
+            .hover\:text-blue-500 {
+                &:hover {
+                    @media (hover: hover) {
+                        color: var(--color-blue-500);
+                    }
+                }
+            }
+
+            .hover\:text-blue-800 {
+                &:hover {
+                    @media (hover: hover) {
+                        color: var(--color-blue-800);
+                    }
+                }
+            }
+
+            .focus\:ring-1 {
+                &:focus {
+                    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+                    box-shadow:
+                        var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+                        var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+                }
+            }
+
+            .focus\:ring-2 {
+                &:focus {
+                    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+                    box-shadow:
+                        var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+                        var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+                }
+            }
+
+            .focus\:ring-blue-500 {
+                &:focus {
+                    --tw-ring-color: var(--color-blue-500);
+                }
+            }
+
+            .sm\:mt-0 {
+                @media (width >=40rem) {
+                    margin-top: calc(var(--spacing) * 0);
+                }
+            }
+
+            .sm\:grid-cols-2 {
+                @media (width >=40rem) {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+            }
+
+            .sm\:flex-row {
+                @media (width >=40rem) {
+                    flex-direction: row;
+                }
+            }
+
+            .sm\:items-end {
+                @media (width >=40rem) {
+                    align-items: flex-end;
+                }
+            }
+
+            .sm\:p-8 {
+                @media (width >=40rem) {
+                    padding: calc(var(--spacing) * 8);
+                }
+            }
+
+            .md\:w-1\/3 {
+                @media (width >=48rem) {
+                    width: calc(1 / 3 * 100%);
+                }
+            }
+
+            .md\:w-2\/3 {
+                @media (width >=48rem) {
+                    width: calc(2 / 3 * 100%);
+                }
+            }
+
+            .md\:grid-cols-2 {
+                @media (width >=48rem) {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+            }
+
+            .md\:flex-row {
+                @media (width >=48rem) {
+                    flex-direction: row;
+                }
+            }
+
+            .md\:p-10 {
+                @media (width >=48rem) {
+                    padding: calc(var(--spacing) * 10);
+                }
+            }
+
+            .md\:text-center {
+                @media (width >=48rem) {
+                    text-align: center;
+                }
+            }
+
+            .md\:text-xs {
+                @media (width >=48rem) {
+                    font-size: var(--text-xs);
+                    line-height: var(--tw-leading, var(--text-xs--line-height));
+                }
+            }
+
+            .lg\:col-span-5 {
+                @media (width >=64rem) {
+                    grid-column: span 5 / span 5;
+                }
+            }
+
+            .lg\:col-span-7 {
+                @media (width >=64rem) {
+                    grid-column: span 7 / span 7;
+                }
+            }
+
+            .lg\:col-span-12 {
+                @media (width >=64rem) {
+                    grid-column: span 12 / span 12;
+                }
+            }
+
+            .lg\:grid-cols-12 {
+                @media (width >=64rem) {
+                    grid-template-columns: repeat(12, minmax(0, 1fr));
+                }
+            }
+
+            .print\:mt-10 {
+                @media print {
+                    margin-top: calc(var(--spacing) * 10);
+                }
+            }
+
+            .print\:mb-8 {
+                @media print {
+                    margin-bottom: calc(var(--spacing) * 8);
+                }
+            }
+
+            .print\:block {
+                @media print {
+                    display: block;
+                }
+            }
+
+            .print\:hidden {
+                @media print {
+                    display: none;
+                }
+            }
+
+            .print\:break-inside-avoid {
+                @media print {
+                    break-inside: avoid;
+                }
+            }
+
+            .print\:border-2 {
+                @media print {
+                    border-style: var(--tw-border-style);
+                    border-width: 2px;
+                }
+            }
+
+            .print\:border-none {
+                @media print {
+                    --tw-border-style: none;
+                    border-style: none;
+                }
+            }
+
+            .print\:border-slate-200 {
+                @media print {
+                    border-color: var(--color-slate-200);
+                }
+            }
+
+            .print\:bg-white {
+                @media print {
+                    background-color: var(--color-white);
+                }
+            }
+
+            .print\:p-0 {
+                @media print {
+                    padding: calc(var(--spacing) * 0);
+                }
+            }
+
+            .print\:p-4 {
+                @media print {
+                    padding: calc(var(--spacing) * 4);
+                }
+            }
+
+            .print\:py-0 {
+                @media print {
+                    padding-block: calc(var(--spacing) * 0);
+                }
+            }
+
+            .print\:pb-4 {
+                @media print {
+                    padding-bottom: calc(var(--spacing) * 4);
+                }
+            }
+
+            .print\:text-slate-500 {
+                @media print {
+                    color: var(--color-slate-500);
+                }
+            }
+
+            .print\:shadow-none {
+                @media print {
+                    --tw-shadow: 0 0 #0000;
+                    box-shadow:
+                        var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+                        var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+                }
+            }
+        }
+
+        @property --tw-translate-x {
+            syntax: "*";
+            inherits: false;
+            initial-value: 0;
+        }
+
+        @property --tw-translate-y {
+            syntax: "*";
+            inherits: false;
+            initial-value: 0;
+        }
+
+        @property --tw-translate-z {
+            syntax: "*";
+            inherits: false;
+            initial-value: 0;
+        }
+
+        @property --tw-rotate-x {
+            syntax: "*";
+            inherits: false;
+        }
+
+        @property --tw-rotate-y {
+            syntax: "*";
+            inherits: false;
+        }
+
+        @property --tw-rotate-z {
+            syntax: "*";
+            inherits: false;
+        }
+
+        @property --tw-skew-x {
+            syntax: "*";
+            inherits: false;
+        }
+
+        @property --tw-skew-y {
+            syntax: "*";
+            inherits: false;
+        }
+
+        @property --tw-space-y-reverse {
+            syntax: "*";
+            inherits: false;
+            initial-value: 0;
+        }
+
+        @property --tw-space-x-reverse {
+            syntax: "*";
+            inherits: false;
+            initial-value: 0;
+        }
+
+        @property --tw-border-style {
+            syntax: "*";
+            inherits: false;
+            initial-value: solid;
+        }
+
+        @property --tw-gradient-position {
+            syntax: "*";
+            inherits: false;
+        }
+
+        @property --tw-gradient-from {
+            syntax: "<color>";
+            inherits: false;
+            initial-value: #0000;
+        }
+
+        @property --tw-gradient-via {
+            syntax: "<color>";
+            inherits: false;
+            initial-value: #0000;
+        }
+
+        @property --tw-gradient-to {
+            syntax: "<color>";
+            inherits: false;
+            initial-value: #0000;
+        }
+
+        @property --tw-gradient-stops {
+            syntax: "*";
+            inherits: false;
+        }
+
+        @property --tw-gradient-via-stops {
+            syntax: "*";
+            inherits: false;
+        }
+
+        @property --tw-gradient-from-position {
+            syntax: "<length-percentage>";
+            inherits: false;
+            initial-value: 0%;
+        }
+
+        @property --tw-gradient-via-position {
+            syntax: "<length-percentage>";
+            inherits: false;
+            initial-value: 50%;
+        }
+
+        @property --tw-gradient-to-position {
+            syntax: "<length-percentage>";
+            inherits: false;
+            initial-value: 100%;
+        }
+
+        @property --tw-leading {
+            syntax: "*";
+            inherits: false;
+        }
+
+        @property --tw-font-weight {
+            syntax: "*";
+            inherits: false;
+        }
+
+        @property --tw-tracking {
+            syntax: "*";
+            inherits: false;
+        }
+
+        @property --tw-shadow {
+            syntax: "*";
+            inherits: false;
+            initial-value: 0 0 #0000;
+        }
+
+        @property --tw-shadow-color {
+            syntax: "*";
+            inherits: false;
+        }
+
+        @property --tw-shadow-alpha {
+            syntax: "<percentage>";
+            inherits: false;
+            initial-value: 100%;
+        }
+
+        @property --tw-inset-shadow {
+            syntax: "*";
+            inherits: false;
+            initial-value: 0 0 #0000;
+        }
+
+        @property --tw-inset-shadow-color {
+            syntax: "*";
+            inherits: false;
+        }
+
+        @property --tw-inset-shadow-alpha {
+            syntax: "<percentage>";
+            inherits: false;
+            initial-value: 100%;
+        }
+
+        @property --tw-ring-color {
+            syntax: "*";
+            inherits: false;
+        }
+
+        @property --tw-ring-shadow {
+            syntax: "*";
+            inherits: false;
+            initial-value: 0 0 #0000;
+        }
+
+        @property --tw-inset-ring-color {
+            syntax: "*";
+            inherits: false;
+        }
+
+        @property --tw-inset-ring-shadow {
+            syntax: "*";
+            inherits: false;
+            initial-value: 0 0 #0000;
+        }
+
+        @property --tw-ring-inset {
+            syntax: "*";
+            inherits: false;
+        }
+
+        @property --tw-ring-offset-width {
+            syntax: "<length>";
+            inherits: false;
+            initial-value: 0px;
+        }
+
+        @property --tw-ring-offset-color {
+            syntax: "*";
+            inherits: false;
+            initial-value: #fff;
+        }
+
+        @property --tw-ring-offset-shadow {
+            syntax: "*";
+            inherits: false;
+            initial-value: 0 0 #0000;
+        }
+
+        @property --tw-duration {
+            syntax: "*";
+            inherits: false;
+        }
+
+        @layer properties {
+            @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
+
+                *,
+                ::before,
+                ::after,
+                ::backdrop {
+                    --tw-translate-x: 0;
+                    --tw-translate-y: 0;
+                    --tw-translate-z: 0;
+                    --tw-rotate-x: initial;
+                    --tw-rotate-y: initial;
+                    --tw-rotate-z: initial;
+                    --tw-skew-x: initial;
+                    --tw-skew-y: initial;
+                    --tw-space-y-reverse: 0;
+                    --tw-space-x-reverse: 0;
+                    --tw-border-style: solid;
+                    --tw-gradient-position: initial;
+                    --tw-gradient-from: #0000;
+                    --tw-gradient-via: #0000;
+                    --tw-gradient-to: #0000;
+                    --tw-gradient-stops: initial;
+                    --tw-gradient-via-stops: initial;
+                    --tw-gradient-from-position: 0%;
+                    --tw-gradient-via-position: 50%;
+                    --tw-gradient-to-position: 100%;
+                    --tw-leading: initial;
+                    --tw-font-weight: initial;
+                    --tw-tracking: initial;
+                    --tw-shadow: 0 0 #0000;
+                    --tw-shadow-color: initial;
+                    --tw-shadow-alpha: 100%;
+                    --tw-inset-shadow: 0 0 #0000;
+                    --tw-inset-shadow-color: initial;
+                    --tw-inset-shadow-alpha: 100%;
+                    --tw-ring-color: initial;
+                    --tw-ring-shadow: 0 0 #0000;
+                    --tw-inset-ring-color: initial;
+                    --tw-inset-ring-shadow: 0 0 #0000;
+                    --tw-ring-inset: initial;
+                    --tw-ring-offset-width: 0px;
+                    --tw-ring-offset-color: #fff;
+                    --tw-ring-offset-shadow: 0 0 #0000;
+                    --tw-duration: initial;
+                }
+            }
+        }
+    </style>
+
+    <script defer src="/js/chart.js"></script>
+    <script defer src="/js/collapse.js"></script>
+    <script defer src="/js/alpine.js"></script>
+
+    <style>
+        [x-cloak] {
+            display: none !important;
+        }
+
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                background-color: white !important;
+            }
+
+            @page {
+                margin: 0.5cm;
+                size: auto;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased py-10 print:py-0 print:bg-white">
+    <main x-data="unitEconomicsCalc()" x-cloak
+        class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 print:block print:p-4">
+
+        <div
+            class="lg:col-span-12 flex flex-col sm:flex-row justify-between items-start sm:items-end border-b border-slate-200 pb-6 mb-4 print:pb-4 gap-4">
+            <div class="flex flex-col justify-end">
+                <h1 class="text-3xl font-extrabold text-slate-900" x-text="t('title')"></h1>
+                <p class="text-slate-500 mt-2 print:hidden" x-text="t('subtitle')"></p>
+                <p class="hidden print:block text-slate-500 mt-2 font-semibold uppercase tracking-wider"
+                    x-text="t('reportTitle')"></p>
+            </div>
+
+            <div class="flex items-end print:hidden mt-4 sm:mt-0">
+                <div class="flex bg-slate-200 p-1 rounded-lg">
+                    <button @click="lang = 'en'"
+                        :class="lang === 'en' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-600 hover:text-slate-800'"
+                        class="px-4 py-2 rounded-md transition-colors duration-200 text-sm font-semibold">
+                        EN
+                    </button>
+                    <button @click="lang = 'ua'"
+                        :class="lang === 'ua' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-600 hover:text-slate-800'"
+                        class="px-4 py-2 rounded-md transition-colors duration-200 text-sm font-semibold">
+                        UA
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="lg:col-span-7 space-y-8 bg-white p-8 rounded-2xl shadow-sm border border-slate-100 print:mb-8 print:shadow-none print:border-none print:p-0">
+            <div>
+                <h2 class="text-lg font-bold text-slate-800 border-b pb-2 mb-6" x-text="t('step1')"></h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2 print:text-slate-500"
+                            x-text="t('marketLabel')"></label>
+                        <div class="flex bg-slate-100 p-1 rounded-lg w-fit print:hidden">
+                            <button @click="setMarket('global')"
+                                :class="market === 'global' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-600 hover:text-slate-800'"
+                                class="whitespace-nowrap px-4 py-2 rounded-md transition-colors duration-200 text-sm font-semibold"
+                                x-text="t('marketGlobal')"></button>
+                            <button @click="setMarket('ua')"
+                                :class="market === 'ua' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-600 hover:text-slate-800'"
+                                class="whitespace-nowrap px-4 py-2 rounded-md transition-colors duration-200 text-sm font-semibold"
+                                x-text="t('marketUa')"></button>
+                        </div>
+                        <div class="hidden print:block text-xl font-bold text-slate-900"
+                            x-text="market === 'global' ? t('marketGlobal') : t('marketUa')"></div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2 print:text-slate-500"
+                            x-text="t('currencyLabel')"></label>
+                        <div class="flex bg-slate-100 p-1 rounded-lg w-fit print:hidden">
+                            <template x-for="curr in ['USD', 'EUR', 'UAH']" :key="curr">
+                                <button @click="currency = curr"
+                                    :class="currency === curr ? 'bg-white shadow-sm text-blue-600' : 'text-slate-600 hover:text-slate-800'"
+                                    class="px-4 py-2 rounded-md transition-colors duration-200 text-sm font-semibold"
+                                    x-text="curr"></button>
+                            </template>
+                        </div>
+                        <div class="hidden print:block text-xl font-bold text-slate-900" x-text="currency"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-lg font-bold text-slate-800 border-b pb-2 mb-6" x-text="t('step2')"></h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="inpSellingPrice"
+                            class="flex flex-wrap items-center gap-1 text-sm font-semibold text-slate-700 mb-2 print:text-slate-500">
+                            <span x-text="t('sellingPrice')"></span>
+                            <span class="text-slate-500 font-normal">(<span x-text="currencySymbol"></span>)</span>
+                        </label>
+                        <input id="inpSellingPrice" type="number" min="0" step="any"
+                            @keydown="if($event.key.length === 1 && !/[0-9.]/.test($event.key)) $event.preventDefault();"
+                            x-model.number="sellingPrice"
+                            class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none transition-all print:hidden focus:ring-2 focus:ring-blue-500" />
+                        <div class="hidden print:block text-xl font-bold text-slate-900"
+                            x-text="formatNumber(sellingPrice)"></div>
+                    </div>
+                    <div>
+                        <label for="inpCogs"
+                            class="flex flex-wrap items-center gap-1 text-sm font-semibold text-slate-700 mb-2 print:text-slate-500">
+                            <span x-text="t('cogs')"></span>
+                            <span class="text-slate-500 font-normal">(<span x-text="currencySymbol"></span>)</span>
+                            <div class="relative group flex items-center cursor-help print:hidden">
+                                <svg class="w-4 h-4 text-slate-400 hover:text-blue-500" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 p-2 bg-slate-800 text-white text-xs rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10 pointer-events-none"
+                                    x-text="t('cogsTip')"></div>
+                            </div>
+                        </label>
+                        <input id="inpCogs" type="number" min="0" step="any"
+                            @keydown="if($event.key.length === 1 && !/[0-9.]/.test($event.key)) $event.preventDefault();"
+                            x-model.number="cogs"
+                            class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none transition-all print:hidden focus:ring-2 focus:ring-blue-500" />
+                        <div class="hidden print:block text-xl font-bold text-slate-900" x-text="formatNumber(cogs)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-lg font-bold text-slate-800 border-b pb-2 mb-6" x-text="t('step3')"></h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-30">
+                    <div class="space-y-3 relative z-20">
+                        <label class="block text-sm font-semibold text-slate-700 mb-2 print:text-slate-500"
+                            x-text="t('gateway')"></label>
+
+                        <div x-data="{ open: false }" class="relative print:hidden">
+                            <button @click="open = !open" @click.outside="open = false" type="button"
+                                class="w-full flex justify-between items-center px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none transition-all hover:bg-slate-100 focus:ring-2 focus:ring-blue-500 text-left">
+                                <span class="text-slate-800 truncate" x-text="activeGatewayName"></span>
+                                <svg class="w-4 h-4 text-slate-400 transition-transform duration-200"
+                                    :class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+
+                            <div x-show="open" x-transition.opacity.duration.200ms
+                                class="absolute z-50 w-full mt-1 bg-white border border-slate-200 rounded-lg shadow-lg overflow-hidden"
+                                style="display: none">
+                                <ul class="max-h-60 overflow-y-auto py-1">
+                                    <template x-for="gateway in availableGateways" :key="gateway.id">
+                                        <li>
+                                            <button @click="selectedGateway = gateway.id; open = false" type="button"
+                                                class="w-full text-left px-4 py-2 text-sm transition-colors flex items-center justify-between"
+                                                :class="selectedGateway === gateway.id ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50'">
+                                                <span x-text="getGatewayLabel(gateway)"></span>
+                                                <svg x-show="selectedGateway === gateway.id"
+                                                    class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor"
+                                                    viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                                </svg>
+                                            </button>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="hidden print:block text-lg font-bold text-slate-900" x-text="activeGatewayName">
+                        </div>
+
+                        <div x-show="selectedGateway === 'custom'" x-collapse
+                            class="flex space-x-2 bg-blue-50 p-3 rounded-lg border border-blue-100 print:hidden mt-2">
+                            <div class="w-1/2">
+                                <label for="inpGatewayPercent" class="text-xs text-slate-600 mb-1 block"
+                                    x-text="t('feePercent')"></label>
+                                <input id="inpGatewayPercent" type="number" step="0.1" min="0"
+                                    @keydown="if($event.key.length === 1 && !/[0-9.]/.test($event.key)) $event.preventDefault();"
+                                    x-model.number="customGatewayPercent"
+                                    class="w-full px-2 py-1 border rounded text-sm outline-none focus:ring-1 focus:ring-blue-500" />
+                            </div>
+                            <div class="w-1/2">
+                                <label for="inpGatewayFixed"
+                                    class="text-xs text-slate-600 mb-1 flex flex-wrap items-center gap-1">
+                                    <span x-text="t('fixedFee')"></span>
+                                    <span class="font-normal">(<span x-text="currencySymbol"></span>)</span>
+                                </label>
+                                <input id="inpGatewayFixed" type="number" step="0.01" min="0"
+                                    @keydown="if($event.key.length === 1 && !/[0-9.]/.test($event.key)) $event.preventDefault();"
+                                    x-model.number="customGatewayFixed"
+                                    class="w-full px-2 py-1 border rounded text-sm outline-none focus:ring-1 focus:ring-blue-500" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 relative z-10">
+                        <label class="block text-sm font-semibold text-slate-700 mb-2 print:text-slate-500"
+                            x-text="t('shipping')"></label>
+
+                        <div x-data="{ open: false }" class="relative print:hidden">
+                            <button @click="open = !open" @click.outside="open = false" type="button"
+                                class="w-full flex justify-between items-center px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none transition-all hover:bg-slate-100 focus:ring-2 focus:ring-blue-500 text-left">
+                                <span class="text-slate-800 truncate" x-text="activeShippingName"></span>
+                                <svg class="w-4 h-4 text-slate-400 transition-transform duration-200"
+                                    :class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+
+                            <div x-show="open" x-transition.opacity.duration.200ms
+                                class="absolute z-50 w-full mt-1 bg-white border border-slate-200 rounded-lg shadow-lg overflow-hidden"
+                                style="display: none">
+                                <ul class="max-h-60 overflow-y-auto py-1">
+                                    <template x-for="provider in availableShipping" :key="provider.id">
+                                        <li>
+                                            <button @click="selectedShipping = provider.id; open = false" type="button"
+                                                class="w-full text-left px-4 py-2 text-sm transition-colors flex items-center justify-between"
+                                                :class="selectedShipping === provider.id ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50'">
+                                                <span x-text="getShippingLabel(provider)"></span>
+                                                <svg x-show="selectedShipping === provider.id"
+                                                    class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor"
+                                                    viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                                </svg>
+                                            </button>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="hidden print:block text-lg font-bold text-slate-900" x-text="activeShippingName">
+                        </div>
+
+                        <div x-show="selectedShipping === 'custom'" x-collapse
+                            class="bg-blue-50 p-3 rounded-lg border border-blue-100 print:hidden mt-2">
+                            <label for="inpShippingCost"
+                                class="text-xs text-slate-600 mb-1 flex flex-wrap items-center gap-1">
+                                <span x-text="t('customCost')"></span>
+                                <span class="font-normal">(<span x-text="currencySymbol"></span>)</span>
+                            </label>
+                            <input id="inpShippingCost" type="number" min="0" step="any"
+                                @keydown="if($event.key.length === 1 && !/[0-9.]/.test($event.key)) $event.preventDefault();"
+                                x-model.number="customShippingCost"
+                                class="w-full px-2 py-1 border rounded text-sm outline-none focus:ring-1 focus:ring-blue-500" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-lg font-bold text-slate-800 border-b pb-2 mb-6" x-text="t('step4')"></h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="inpTaxRate"
+                            class="block text-sm font-semibold text-slate-700 mb-2 print:text-slate-500"
+                            x-text="t('taxRate')"></label>
+                        <input id="inpTaxRate" type="number" step="0.1" min="0"
+                            @keydown="if($event.key.length === 1 && !/[0-9.]/.test($event.key)) $event.preventDefault();"
+                            x-model.number="taxRate"
+                            class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none print:hidden focus:ring-2 focus:ring-blue-500" />
+                        <div class="hidden print:block text-xl font-bold text-slate-900" x-text="formatNumber(taxRate)">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="inpMarketing"
+                            class="flex flex-wrap items-center gap-1 text-sm font-semibold text-slate-700 mb-2 print:text-slate-500">
+                            <span x-text="t('marketing')"></span>
+                            <span class="text-slate-500 font-normal">(<span x-text="currencySymbol"></span>)</span>
+                            <div class="relative group flex items-center cursor-help print:hidden">
+                                <svg class="w-4 h-4 text-slate-400 hover:text-blue-500" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 p-2 bg-slate-800 text-white text-xs rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10 pointer-events-none"
+                                    x-text="t('marketingTip')"></div>
+                            </div>
+                        </label>
+                        <input id="inpMarketing" type="number" min="0" step="any"
+                            @keydown="if($event.key.length === 1 && !/[0-9.]/.test($event.key)) $event.preventDefault();"
+                            x-model.number="extraCosts"
+                            class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none print:hidden focus:ring-2 focus:ring-blue-500" />
+                        <div class="hidden print:block text-xl font-bold text-slate-900"
+                            x-text="formatNumber(extraCosts)"></div>
+                    </div>
+                    <div>
+                        <label for="inpReturnRate"
+                            class="flex flex-wrap items-center gap-1 text-sm font-semibold text-slate-700 mb-2 print:text-slate-500">
+                            <span x-text="t('returnRate')"></span>
+                            <div class="relative group flex items-center cursor-help print:hidden">
+                                <svg class="w-4 h-4 text-slate-400 hover:text-blue-500" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 p-2 bg-slate-800 text-white text-xs rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10 pointer-events-none"
+                                    x-text="t('returnTip')"></div>
+                            </div>
+                        </label>
+                        <input id="inpReturnRate" type="number" min="0" step="0.1"
+                            @keydown="if($event.key.length === 1 && !/[0-9.]/.test($event.key)) $event.preventDefault();"
+                            x-model.number="returnRate"
+                            class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none print:hidden focus:ring-2 focus:ring-blue-500" />
+                        <div class="hidden print:block text-xl font-bold text-slate-900"
+                            x-text="formatNumber(returnRate)"></div>
+                    </div>
+                    <div>
+                        <label for="inpPackaging"
+                            class="flex flex-wrap items-center gap-1 text-sm font-semibold text-slate-700 mb-2 print:text-slate-500">
+                            <span x-text="t('packaging')"></span>
+                            <span class="text-slate-500 font-normal">(<span x-text="currencySymbol"></span>)</span>
+                            <div class="relative group flex items-center cursor-help print:hidden">
+                                <svg class="w-4 h-4 text-slate-400 hover:text-blue-500" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 p-2 bg-slate-800 text-white text-xs rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10 pointer-events-none"
+                                    x-text="t('packagingTip')"></div>
+                            </div>
+                        </label>
+                        <input id="inpPackaging" type="number" min="0" step="any"
+                            @keydown="if($event.key.length === 1 && !/[0-9.]/.test($event.key)) $event.preventDefault();"
+                            x-model.number="packagingCost"
+                            class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none print:hidden focus:ring-2 focus:ring-blue-500" />
+                        <div class="hidden print:block text-xl font-bold text-slate-900"
+                            x-text="formatNumber(packagingCost)"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-6 relative print:break-inside-avoid print:mt-10">
+            <div class="sticky top-10 space-y-6">
+                <div
+                    class="bg-white p-6 sm:p-8 rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-100 print:shadow-none print:border-2 print:border-slate-200">
+                    <div class="flex justify-between items-end mb-6">
+                        <div>
+                            <p class="text-sm font-semibold text-slate-500 uppercase tracking-wider"
+                                x-text="t('netProfit')"></p>
+                            <div class="text-4xl font-extrabold"
+                                :class="netProfit >= 0 ? 'text-emerald-500' : 'text-rose-500'">
+                                <span x-text="currencySymbol"></span><span x-text="formatNumber(netProfit)"></span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm font-semibold text-slate-500 uppercase tracking-wider"
+                                x-text="t('margin')"></p>
+                            <div class="text-2xl font-bold" :class="margin >= 0 ? 'text-slate-700' : 'text-rose-500'">
+                                <span x-text="formatNumber(margin)"></span>%
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative h-48 w-full flex justify-center mb-6">
+                        <canvas id="expensesChart"></canvas>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4 pt-4 border-t border-slate-100">
+                        <template x-for="(item, index) in legendData" :key="index">
+                            <div
+                                class="flex justify-between items-center text-sm p-2 rounded hover:bg-slate-50 transition-colors print:p-1">
+                                <div class="flex items-center">
+                                    <span class="w-3 h-3 rounded-full mr-2 print:border print:border-slate-300"
+                                        :style="`background-color: ${item.color}`"></span>
+                                    <span class="text-slate-600" x-text="item.label"></span>
+                                </div>
+                                <span class="font-semibold text-slate-800 whitespace-nowrap">
+                                    <span x-text="currencySymbol"></span><span x-text="formatNumber(item.value)"></span>
+                                </span>
+                            </div>
+                        </template>
+                    </div>
+
+                    <div x-show="returnLoss > 0" x-collapse
+                        class="mt-4 p-3 bg-rose-50 text-rose-700 rounded-lg text-sm border border-rose-100">
+                        <span class="font-bold" x-text="t('returnImpact')"></span>
+                        <span
+                            x-text="t('returnLossText').replace('{amount}', currencySymbol + formatNumber(returnLoss))"></span>
+                    </div>
+
+                    <button onclick="window.print()"
+                        class="print:hidden w-full mt-6 py-2 border-2 border-slate-200 text-slate-600 font-bold rounded-lg hover:bg-slate-50 transition-colors flex justify-center items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z">
+                            </path>
+                        </svg>
+                        <span x-text="t('printBtn')"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="lg:col-span-12 print:hidden bg-slate-900 p-8 md:p-10 rounded-2xl text-white shadow-xl bg-gradient-to-br from-slate-900 to-slate-800 mt-4 flex flex-col md:flex-row items-center justify-between gap-8 border border-slate-800">
+            <div class="md:w-2/3">
+                <h2 class="text-2xl font-extrabold mb-3" x-text="t('ctaTitle')"></h2>
+                <p class="text-slate-300 text-lg leading-relaxed" x-html="t('ctaText')"></p>
+            </div>
+            <div class="md:w-1/3 w-full">
+                <a :href="lang === 'ua' ? 'https://t.me/OlehShashkevych' : 'https://wa.me/380975707080'" target="_blank"
+                    class="block text-center w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-6 rounded-xl transition-all shadow-lg shadow-blue-500/30 transform hover:-translate-y-1"
+                    x-text="t('ctaBtn')">
+                </a>
+            </div>
+        </div>
+
+        <div class="lg:col-span-12 mt-4 pb-10 text-center print:mt-10">
+            <p
+                class="text-[10px] md:text-xs text-slate-500 max-w-4xl mx-auto leading-relaxed text-justify md:text-center print:text-slate-500">
+                <strong x-text="t('disclaimerBold')"></strong>
+                <span x-text="t('disclaimer')"></span>
+            </p>
+
+            <div class="mt-6 print:hidden">
+                <p class="text-sm text-slate-600 font-medium">
+                    Developed with <span class="text-rose-600">♥</span> by
+                    <a href="https://shashkevych.com" target="_blank"
+                        class="text-blue-700 font-bold underline decoration-2 underline-offset-4 hover:text-blue-900 transition-colors">Oleh
+                        Shashkevych</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("alpine:init", () => {
+            Alpine.data("unitEconomicsCalc", () => {
+                let chart = null;
+
+                return {
+                    lang: "en",
+                    translations: {
+                        en: {
+                            title: "E-commerce Unit Economics",
+                            subtitle:
+                                "Calculate real margins, account for returns, and find hidden profit leaks.",
+                            reportTitle: "Financial Projection Report",
+                            marketGlobal: "🌍 Global",
+                            marketUa: "🇺🇦 Ukraine",
+                            marketLabel: "Target Market",
+                            currencyLabel: "Currency",
+                            step1: "1. Market & Currency",
+                            step2: "2. Product Basics",
+                            step3: "3. Processing & Logistics",
+                            step4: "4. Taxes, Risks & Extras",
+                            sellingPrice: "Selling Price",
+                            cogs: "Cost of Goods (COGS)",
+                            cogsTip:
+                                "The direct cost to manufacture, purchase, or prepare the product for sale.",
+                            gateway: "Payment Gateway",
+                            feePercent: "Fee %",
+                            fixedFee: "Fixed Fee",
+                            shipping: "Shipping Provider",
+                            customCost: "Custom Cost",
+                            customConfig: "Custom Configuration...",
+                            customRate: "Custom Rate...",
+                            taxRate: "Tax Rate (%)",
+                            marketing: "Marketing/CPA",
+                            marketingTip:
+                                "Cost Per Acquisition: Average ad spend or marketing budget required to get one sale.",
+                            returnRate: "Est. Return Rate (%)",
+                            returnTip:
+                                "Percentage of orders returned. We calculate the lost COGS and shipping costs for these failed orders.",
+                            packaging: "Packaging/Fulfillment",
+                            packagingTip:
+                                "Cost of boxes, materials, and labor to pick and pack one order.",
+                            netProfit: "Net Profit",
+                            margin: "Margin",
+                            returnImpact: "Return Impact:",
+                            returnLossText: "You lose {amount} per sale on average.",
+                            printBtn: "Save as PDF / Print",
+                            ctaTitle: "Want real-time accuracy?",
+                            ctaText:
+                                "This calculator uses flat averages. If you want your checkout to fetch <strong>live shipping rates via API</strong> and route payments dynamically to save on fees, you need a custom setup.",
+                            ctaBtn: "Discuss Integration",
+                            disclaimerBold: "Disclaimer:",
+                            disclaimer:
+                                "This tool is provided for general estimation and planning purposes only. Calculations use average market rates, standard provider tariffs, and static exchange rates (Last updated: March 2026). Actual gateway fees, shipping costs, and tax liabilities will vary based on specific processing volume, individual contracts, customer location, and real-time currency fluctuations. Always consult a qualified financial advisor.",
+                            lblNetProfit: "Net Profit",
+                            lblCogs: "COGS",
+                            lblFees: "Payment Fees",
+                            lblShipping: "Shipping",
+                            lblTaxes: "Taxes",
+                            lblMarketing: "Marketing/CPA",
+                            lblReturns: "Returns Loss",
+                            lblPackaging: "Packaging",
+                            custom: "Custom",
+                        },
+                        ua: {
+                            title: "Юніт-економіка E-commerce",
+                            subtitle:
+                                "Рахуйте реальну маржу, враховуйте повернення та знаходьте приховані втрати прибутку.",
+                            reportTitle: "Звіт фінансового прогнозування",
+                            marketGlobal: "🌍 Світ",
+                            marketUa: "🇺🇦 Україна",
+                            marketLabel: "Цільовий ринок",
+                            currencyLabel: "Валюта розрахунків",
+                            step1: "1. Ринок та Валюта",
+                            step2: "2. Основні показники",
+                            step3: "3. Еквайринг та Логістика",
+                            step4: "4. Податки, Ризики та Інше",
+                            sellingPrice: "Ціна продажу",
+                            cogs: "Собівартість (COGS)",
+                            cogsTip:
+                                "Прямі витрати на виробництво, закупівлю або підготовку товару до продажу.",
+                            gateway: "Платіжний шлюз",
+                            feePercent: "Комісія %",
+                            fixedFee: "Фікс. комісія",
+                            shipping: "Служба доставки",
+                            customCost: "Власна вартість",
+                            customConfig: "Власні налаштування...",
+                            customRate: "Власний тариф...",
+                            taxRate: "Податкова ставка (%)",
+                            marketing: "Маркетинг/CPA",
+                            marketingTip:
+                                "Вартість залучення клієнта (CPA): середні витрати на рекламу для отримання одного продажу.",
+                            returnRate: "Очікуваний % повернень",
+                            returnTip:
+                                "Відсоток скасованих замовлень. Ми розраховуємо втрачену собівартість та вартість доставки для цих замовлень.",
+                            packaging: "Пакування/Фулфілмент",
+                            packagingTip:
+                                "Вартість коробок, матеріалів та роботи пакувальника для збірки одного замовлення.",
+                            netProfit: "Чистий дохід",
+                            margin: "Маржинальність",
+                            returnImpact: "Вплив повернень:",
+                            returnLossText:
+                                "Ви втрачаєте {amount} на кожному продажі в середньому.",
+                            printBtn: "Зберегти як PDF / Друк",
+                            ctaTitle: "Потрібна точність у реальному часі?",
+                            ctaText:
+                                "Калькулятор використовує середні значення. Якщо ви хочете отримувати <strong>тарифи доставки по API</strong> та динамічно маршрутизувати платежі, вам потрібна кастомна розробка.",
+                            ctaBtn: "Обговорити інтеграцію",
+                            disclaimerBold: "Відмова від відповідальності:",
+                            disclaimer:
+                                "Цей інструмент надається лише для загальної оцінки. Розрахунки використовують середні ринкові тарифи та статичні курси валют. Фактичні комісії, вартість доставки та податкові зобов'язання залежатимуть від вашого обсягу продажів, договорів, геолокації клієнта та коливань курсів. Завжди консультуйтеся з фінансовим радником.",
+                            lblNetProfit: "Чистий дохід",
+                            lblCogs: "Собівартість",
+                            lblFees: "Комісії шлюзу",
+                            lblShipping: "Доставка",
+                            lblTaxes: "Податки",
+                            lblMarketing: "Маркетинг",
+                            lblReturns: "Повернення",
+                            lblPackaging: "Пакування",
+                            custom: "Власний тариф",
+                        },
+                    },
+
+                    market: "global",
+                    currency: "USD",
+                    sellingPrice: 1000,
+                    cogs: 300,
+                    selectedGateway: "stripe",
+                    customGatewayPercent: 0,
+                    customGatewayFixed: 0,
+                    selectedShipping: "dpd",
+                    customShippingCost: 0,
+                    taxRate: 0,
+                    extraCosts: 0,
+                    returnRate: 0,
+                    packagingCost: 0,
+
+                    exchangeRates: { USD: 1, EUR: 0.92, UAH: 40.0 },
+
+                    db: {
+                        gateways: {
+                            global: [
+                                {
+                                    id: "stripe",
+                                    name: "Stripe",
+                                    percent: 2.9,
+                                    fixed: 0.3,
+                                    baseCurrency: "USD",
+                                },
+                                {
+                                    id: "paypal",
+                                    name: "PayPal",
+                                    percent: 3.49,
+                                    fixed: 0.49,
+                                    baseCurrency: "USD",
+                                },
+                                {
+                                    id: "shopify",
+                                    name: "Shopify Payments",
+                                    percent: 2.9,
+                                    fixed: 0.3,
+                                    baseCurrency: "USD",
+                                },
+                                {
+                                    id: "square",
+                                    name: "Square",
+                                    percent: 2.9,
+                                    fixed: 0.3,
+                                    baseCurrency: "USD",
+                                },
+                                {
+                                    id: "teya",
+                                    name: "Teya",
+                                    percent: 1.5,
+                                    fixed: 0.15,
+                                    baseCurrency: "USD",
+                                },
+                            ],
+                            ua: [
+                                {
+                                    id: "monobank",
+                                    name: "Monobank",
+                                    percent: 1.3,
+                                    fixed: 0,
+                                    baseCurrency: "UAH",
+                                },
+                                {
+                                    id: "wayforpay",
+                                    name: "WayForPay",
+                                    percent: 2.5,
+                                    fixed: 0,
+                                    baseCurrency: "UAH",
+                                },
+                                {
+                                    id: "liqpay",
+                                    name: "LiqPay",
+                                    percent: 1.5,
+                                    fixed: 0,
+                                    baseCurrency: "UAH",
+                                },
+                                {
+                                    id: "novapay",
+                                    name: "NovaPay",
+                                    percent: 1.5,
+                                    fixed: 0,
+                                    baseCurrency: "UAH",
+                                },
+                            ],
+                        },
+                        shipping: {
+                            global: [
+                                {
+                                    id: "dhl",
+                                    name: "DHL Express",
+                                    cost: 30,
+                                    baseCurrency: "USD",
+                                },
+                                { id: "fedex", name: "FedEx", cost: 25, baseCurrency: "USD" },
+                                { id: "ups", name: "UPS", cost: 20, baseCurrency: "USD" },
+                                { id: "dpd", name: "DPD", cost: 15, baseCurrency: "USD" },
+                            ],
+                            ua: [
+                                {
+                                    id: "novaposhta",
+                                    name: "Nova Poshta",
+                                    cost: 100,
+                                    baseCurrency: "UAH",
+                                },
+                                {
+                                    id: "meest",
+                                    name: "Meest Express",
+                                    cost: 80,
+                                    baseCurrency: "UAH",
+                                },
+                                {
+                                    id: "ukrposhta",
+                                    name: "Ukrposhta",
+                                    cost: 60,
+                                    baseCurrency: "UAH",
+                                },
+                            ],
+                        },
+                    },
+
+                    init() {
+                        this.$nextTick(() => {
+                            this.renderChart();
+                            Alpine.effect(() => {
+                                const newData = this.getChartDataObj();
+                                if (chart) {
+                                    chart.data = newData;
+                                    chart.update();
+                                }
+                            });
+                        });
+                    },
+
+                    t(key) {
+                        return this.translations[this.lang][key];
+                    },
+
+                    formatNumber(value) {
+                        let formatted = new Intl.NumberFormat("en-US", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                        }).format(value);
+
+                        if (this.lang === "ua") {
+                            return formatted.replace(/,/g, " ");
+                        }
+
+                        return formatted;
+                    },
+
+                    get currencySymbol() {
+                        return this.currency === "USD"
+                            ? "$"
+                            : this.currency === "EUR"
+                                ? "€"
+                                : "₴";
+                    },
+
+                    get availableGateways() {
+                        return [
+                            ...this.db.gateways[this.market],
+                            { id: "custom", name: this.t("customConfig"), isCustom: true },
+                        ];
+                    },
+                    get availableShipping() {
+                        return [
+                            ...this.db.shipping[this.market],
+                            { id: "custom", name: this.t("customRate"), isCustom: true },
+                        ];
+                    },
+
+                    convertCurrency(amount, fromCurr, toCurr) {
+                        if (fromCurr === toCurr || amount === 0) return amount;
+                        return (
+                            (amount / this.exchangeRates[fromCurr]) *
+                            this.exchangeRates[toCurr]
+                        );
+                    },
+
+                    getGatewayLabel(g) {
+                        if (g.isCustom) return g.name;
+                        if (g.fixed === 0) return `${g.name} (${g.percent}%)`;
+                        const convertedFixed = this.convertCurrency(
+                            g.fixed,
+                            g.baseCurrency,
+                            this.currency,
+                        );
+                        return `${g.name} (${g.percent}% + ${this.currencySymbol}${this.formatNumber(convertedFixed)})`;
+                    },
+
+                    getShippingLabel(s) {
+                        if (s.isCustom) return s.name;
+                        const convertedCost = this.convertCurrency(
+                            s.cost,
+                            s.baseCurrency,
+                            this.currency,
+                        );
+                        return `${s.name} (${this.currencySymbol}${this.formatNumber(convertedCost)})`;
+                    },
+
+                    get activeGatewayName() {
+                        if (this.selectedGateway === "custom")
+                            return `${this.t("custom")} (${this.customGatewayPercent}% + ${this.currencySymbol}${this.formatNumber(this.customGatewayFixed)})`;
+                        const g =
+                            this.availableGateways.find(
+                                (x) => x.id === this.selectedGateway,
+                            ) || this.availableGateways[0];
+                        return this.getGatewayLabel(g);
+                    },
+
+                    get activeShippingName() {
+                        if (this.selectedShipping === "custom")
+                            return `${this.t("custom")} (${this.currencySymbol}${this.formatNumber(this.customShippingCost)})`;
+                        const s =
+                            this.availableShipping.find(
+                                (x) => x.id === this.selectedShipping,
+                            ) || this.availableShipping[0];
+                        return this.getShippingLabel(s);
+                    },
+
+                    setMarket(newMarket) {
+                        this.market = newMarket;
+                        this.selectedGateway = this.availableGateways[0].id;
+                        this.selectedShipping = this.availableShipping[0].id;
+                    },
+
+                    get gatewayFeeAmount() {
+                        if (this.selectedGateway === "custom")
+                            return (
+                                this.sellingPrice * (this.customGatewayPercent / 100) +
+                                this.customGatewayFixed
+                            );
+                        const g =
+                            this.availableGateways.find(
+                                (x) => x.id === this.selectedGateway,
+                            ) || this.availableGateways[0];
+                        return (
+                            this.sellingPrice * (g.percent / 100) +
+                            this.convertCurrency(g.fixed, g.baseCurrency, this.currency)
+                        );
+                    },
+
+                    get shippingCostAmount() {
+                        if (this.selectedShipping === "custom")
+                            return this.customShippingCost;
+                        const s =
+                            this.availableShipping.find(
+                                (x) => x.id === this.selectedShipping,
+                            ) || this.availableShipping[0];
+                        return this.convertCurrency(
+                            s.cost,
+                            s.baseCurrency,
+                            this.currency,
+                        );
+                    },
+
+                    get taxAmount() {
+                        return this.sellingPrice * (this.taxRate / 100);
+                    },
+                    get returnLoss() {
+                        return (
+                            (this.cogs + this.shippingCostAmount) * (this.returnRate / 100)
+                        );
+                    },
+
+                    get netProfit() {
+                        return (
+                            this.sellingPrice -
+                            this.cogs -
+                            this.gatewayFeeAmount -
+                            this.shippingCostAmount -
+                            this.taxAmount -
+                            this.extraCosts -
+                            this.returnLoss -
+                            this.packagingCost
+                        );
+                    },
+
+                    get margin() {
+                        return this.sellingPrice <= 0
+                            ? 0
+                            : (this.netProfit / this.sellingPrice) * 100;
+                    },
+
+                    get legendData() {
+                        return [
+                            {
+                                label: this.t("lblNetProfit"),
+                                value: this.netProfit > 0 ? this.netProfit : 0,
+                                color: "#10b981",
+                            },
+                            {
+                                label: this.t("lblCogs"),
+                                value: this.cogs,
+                                color: "#94a3b8",
+                            },
+                            {
+                                label: this.t("lblFees"),
+                                value: this.gatewayFeeAmount,
+                                color: "#f59e0b",
+                            },
+                            {
+                                label: this.t("lblShipping"),
+                                value: this.shippingCostAmount,
+                                color: "#3b82f6",
+                            },
+                            {
+                                label: this.t("lblTaxes"),
+                                value: this.taxAmount,
+                                color: "#ec4899",
+                            },
+                            {
+                                label: this.t("lblMarketing"),
+                                value: this.extraCosts,
+                                color: "#8b5cf6",
+                            },
+                            {
+                                label: this.t("lblReturns"),
+                                value: this.returnLoss,
+                                color: "#ef4444",
+                            },
+                            {
+                                label: this.t("lblPackaging"),
+                                value: this.packagingCost,
+                                color: "#14b8a6",
+                            },
+                        ];
+                    },
+
+                    renderChart() {
+                        const ctx = document
+                            .getElementById("expensesChart")
+                            .getContext("2d");
+                        chart = new Chart(ctx, {
+                            type: "doughnut",
+                            data: this.getChartDataObj(),
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: { display: false },
+                                    tooltip: {
+                                        callbacks: {
+                                            label: (context) => {
+                                                let label = context.label || "";
+                                                if (label) label += ": ";
+                                                label +=
+                                                    this.currencySymbol +
+                                                    this.formatNumber(context.parsed);
+                                                return label;
+                                            },
+                                        },
+                                    },
+                                },
+                                cutout: "75%",
+                                animation: { animateScale: false },
+                            },
+                        });
+                    },
+
+                    getChartDataObj() {
+                        return {
+                            labels: [
+                                this.t("lblNetProfit"),
+                                this.t("lblCogs"),
+                                this.t("lblFees"),
+                                this.t("lblShipping"),
+                                this.t("lblTaxes"),
+                                this.t("lblMarketing"),
+                                this.t("lblReturns"),
+                                this.t("lblPackaging"),
+                            ],
+                            datasets: [
+                                {
+                                    data: [
+                                        this.netProfit > 0 ? this.netProfit : 0,
+                                        this.cogs,
+                                        this.gatewayFeeAmount,
+                                        this.shippingCostAmount,
+                                        this.taxAmount,
+                                        this.extraCosts,
+                                        this.returnLoss,
+                                        this.packagingCost,
+                                    ],
+                                    backgroundColor: [
+                                        "#10b981",
+                                        "#94a3b8",
+                                        "#f59e0b",
+                                        "#3b82f6",
+                                        "#ec4899",
+                                        "#8b5cf6",
+                                        "#ef4444",
+                                        "#14b8a6",
+                                    ],
+                                    borderWidth: 0,
+                                    hoverOffset: 4,
+                                },
+                            ],
+                        };
+                    },
+                };
+            });
+        });
+    </script>
+</body>
+
+</html>
