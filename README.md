@@ -2,8 +2,6 @@
 
 A lightning-fast, client-side calculator designed for E-commerce business owners to calculate real margins, account for return rates, and find hidden profit leaks.
 
-Live Demo: https://unit.shashkevych.com/
-
 ## Features
 
 - Zero Dependencies (No backend): Runs entirely in the browser for maximum privacy and speed.
